@@ -11,15 +11,6 @@ public class BinarySearchRecurrsive {
             return -1;
         }
 
-        if(low==high){
-            if(arr[low]==key){
-                return low;
-            }
-            else{
-                System.out.println("There is only one element");
-                return -1;
-            }
-        }
         int mid = low + (high - low) / 2;
 
         if (arr[mid] == key) {
@@ -36,18 +27,21 @@ public class BinarySearchRecurrsive {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter size of array: ");
+
+        System.out.print("Enter size of array: ");
         int n = sc.nextInt();
 
-        System.out.println("Enter arr element: ");
         int arr[] = new int[n];
-        for(int i = 0; i <+ n; i++){
+
+        System.out.println("Enter elements (sorted): ");
+        for(int i = 0; i < n; i++) {
             arr[i] = sc.nextInt();
         }
-        System.out.println("Enter key: ");
+
+        System.out.print("Enter key: ");
         int key = sc.nextInt();
 
-        int result = binarySearch(arr, 0, arr.length - 1, key);
+        int result = binarySearch(arr, 0, n - 1, key);
 
         if (result != -1)
             System.out.println("Element found at index: " + result);
@@ -55,5 +49,7 @@ public class BinarySearchRecurrsive {
             System.out.println("Element not found");
 
         System.out.println("Total Steps: " + steps);
+
+        sc.close();
     }
 }

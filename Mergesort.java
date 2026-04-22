@@ -3,30 +3,32 @@ import java.util.*;
 public class Mergesort {
 
     public void merge(int arr[], int low, int mid, int high){
+
         int i = low;
         int j = mid + 1;
-        int k = low;
+        int k = 0;
 
-        int result[] = new int[arr.length];
+        int temp[] = new int[high - low + 1];
 
         while(i <= mid && j <= high){
             if(arr[i] <= arr[j]){
-                result[k++] = arr[i++];
+                temp[k++] = arr[i++];
             } else {
-                result[k++] = arr[j++];
+                temp[k++] = arr[j++];
             }
         }
 
         while(i <= mid){
-            result[k++] = arr[i++];
+            temp[k++] = arr[i++];
         }
 
         while(j <= high){
-            result[k++] = arr[j++];
+            temp[k++] = arr[j++];
         }
 
-        for(int x = low; x <= high; x++){
-            arr[x] = result[x];
+        // Copy back to original array
+        for(int x = 0; x < temp.length; x++){
+            arr[low + x] = temp[x];
         }
     }
 
@@ -44,12 +46,12 @@ public class Mergesort {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Enter size of arr: ");
+        System.out.print("Enter size: ");
         int n = sc.nextInt();
 
         int arr[] = new int[n];
 
-        System.out.println("Enter elements of arr: ");
+        System.out.println("Enter elements:");
         for(int i = 0; i < n; i++){
             arr[i] = sc.nextInt();
         }
